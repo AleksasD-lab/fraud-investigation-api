@@ -1,9 +1,11 @@
 package com.example.fraud.transaction;
 
+import com.example.fraud.transaction.model.Transaction;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
-public class TransactionRepository {
-    public Transaction save(Transaction transaction) {
-    }
+public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
 }

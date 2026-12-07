@@ -1,5 +1,7 @@
 package com.example.fraud.transaction;
 
+import com.example.fraud.transaction.dto.TransactionRequest;
+import com.example.fraud.transaction.dto.TransactionResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

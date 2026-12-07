@@ -1,5 +1,8 @@
 package com.example.fraud.transaction;
 
+import com.example.fraud.transaction.dto.TransactionRequest;
+import com.example.fraud.transaction.dto.TransactionResponse;
+import com.example.fraud.transaction.model.Transaction;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,13 +20,10 @@ public class TransactionService {
 
     public TransactionResponse createTransaction(TransactionRequest request) {
 
-        // 1. Convert DTO into entity
         Transaction transaction = transactionMapper.toEntity(request);
 
-        // 2. Persist entity
         Transaction savedTransaction = transactionRepository.save(transaction);
 
-        // 3. Convert saved entity into response DTO
         return transactionMapper.toResponse(savedTransaction);
     }
 }
