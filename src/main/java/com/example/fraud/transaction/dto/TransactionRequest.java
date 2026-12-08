@@ -1,10 +1,14 @@
 package com.example.fraud.transaction.dto;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public record TransactionRequest(UUID customerId,
-                                 BigDecimal amount,
-                                 String currency,
+public record TransactionRequest(@NotNull UUID customerId,
+                                 @NotNull @DecimalMin("0.01") BigDecimal amount,
+                                 @NotBlank String currency,
                                  String country) {
 }

@@ -1,5 +1,6 @@
-package com.example.fraud.transaction;
+package com.example.fraud.transaction.controller;
 
+import com.example.fraud.transaction.TransactionService;
 import com.example.fraud.transaction.dto.TransactionRequest;
 import com.example.fraud.transaction.dto.TransactionResponse;
 import jakarta.validation.Valid;
