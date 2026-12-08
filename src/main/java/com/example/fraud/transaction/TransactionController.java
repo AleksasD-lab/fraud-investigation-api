@@ -20,8 +20,8 @@ public class TransactionController {
         this.transactionService = transactionService;
     }
 
-    @PostMapping("/create")
-    private ResponseEntity<TransactionResponse> create(@Valid @RequestBody TransactionRequest request) {
+    @PostMapping()
+    public ResponseEntity<TransactionResponse> create(@Valid @RequestBody TransactionRequest request) {
         TransactionResponse response =
                 transactionService.createTransaction(request);
 
