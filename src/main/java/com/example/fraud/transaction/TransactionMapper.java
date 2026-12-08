@@ -10,19 +10,21 @@ public class TransactionMapper {
     public Transaction toEntity(TransactionRequest request) {
         return
         new Transaction(
-        request.getCustomerID(),
-        request.getAmount(),
-        request.getCurrency(),
-        request.getCountry()
+        request.customerId(),
+        request.amount(),
+        request.currency(),
+        request.country()
         );
     }
 
     public TransactionResponse toResponse(Transaction savedTransaction) {
         return new TransactionResponse(
                 savedTransaction.getId(),
+                savedTransaction.getCustomerId(),
                 savedTransaction.getAmount(),
                 savedTransaction.getCurrency(),
                 savedTransaction.getCountry(),
-                savedTransaction.getCreatedAt());
+                savedTransaction.getCreatedAt()
+        );
     }
 }
