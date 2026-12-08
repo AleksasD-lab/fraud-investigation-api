@@ -5,6 +5,8 @@ import com.example.fraud.transaction.dto.TransactionResponse;
 import com.example.fraud.transaction.model.Transaction;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @Service
 public class TransactionService {
 
@@ -22,6 +24,7 @@ public class TransactionService {
 
         Transaction transaction = transactionMapper.toEntity(request);
 
+        transaction.setCreatedAt(Instant.now());
         Transaction savedTransaction = transactionRepository.save(transaction);
 
         return transactionMapper.toResponse(savedTransaction);
