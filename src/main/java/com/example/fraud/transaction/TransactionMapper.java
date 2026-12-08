@@ -1,5 +1,6 @@
 package com.example.fraud.transaction;
 
+import com.example.fraud.risk.RiskAssessmentResult;
 import com.example.fraud.transaction.dto.TransactionRequest;
 import com.example.fraud.transaction.dto.TransactionResponse;
 import com.example.fraud.transaction.model.Transaction;
@@ -17,14 +18,15 @@ public class TransactionMapper {
         );
     }
 
-    public TransactionResponse toResponse(Transaction savedTransaction) {
+    public TransactionResponse toResponse(Transaction savedTransaction, RiskAssessmentResult riskAssessment) {
         return new TransactionResponse(
                 savedTransaction.getId(),
                 savedTransaction.getCustomerId(),
                 savedTransaction.getAmount(),
                 savedTransaction.getCurrency(),
                 savedTransaction.getCountry(),
-                savedTransaction.getCreatedAt()
+                savedTransaction.getCreatedAt(),
+                riskAssessment
         );
     }
 }
